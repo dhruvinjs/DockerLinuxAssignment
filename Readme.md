@@ -1,153 +1,105 @@
-# DevOps Assignment – README
+Here is your updated **README.md** fully aligned with your Dockerfile:
 
-## 1. Five DevOps Concepts
+---
 
-### **1. Continuous Integration (CI)**
+# **Docker Assignment**
 
-CI is the practice of frequently merging code updates into a shared repository. Automated builds and tests run after each commit, ensuring early detection of bugs and maintaining a stable codebase.
+## **1. Five DevOps Concepts**
 
-### **2. Continuous Deployment (CD)**
+### **1. Version Control (Git)**
 
-CD automatically releases successful builds to production. This removes manual steps and enables faster delivery of new features and fixes.
+Version control is a system that tracks changes in files and allows developers to collaborate. Git helps maintain different versions of code, rollback changes, create branches, and merge work efficiently.
 
-### **3. Version Control**
+### **2. CI/CD (Continuous Integration & Continuous Deployment)**
 
-Version control systems like Git track changes in source code, let developers collaborate, create branches, roll back changes, and maintain the entire project history.
+CI/CD automates the process of integrating code, running tests, and deploying applications. It reduces manual effort and ensures faster, reliable releases.
+
+### **3. Containers (Docker)**
+
+Docker allows packaging applications with all their dependencies into isolated containers. This ensures consistency across development, testing, and production environments.
 
 ### **4. Cron Jobs**
 
-Cron jobs are scheduled tasks in Linux used to automate things like backups, cleanup scripts, log rotation, and maintenance operations at fixed intervals.
+Cron jobs are scheduled tasks in Linux. They allow scripts or commands to run at a specific time automatically—for example, backups, cleanup scripts, scheduled builds, etc.
 
-### **5. Containerization**
+### **5. Infrastructure as Code (IaC)**
 
-Containerization packages an application and all of its dependencies into an isolated, portable unit called a container. Docker ensures consistent execution across all environments.
-
----
-
-## 2. How I Completed This Assignment
-
-Below is the step-by-step explanation of how I completed the assignment using **Linux**, **Git**, and **Docker**, including the Dockerfile and commands executed.
+IaC allows managing servers and infrastructure using code instead of manual configuration. Tools like Terraform and Ansible make infrastructure reproducible, testable, and scalable.
 
 ---
 
-## **Step 1 — Create Project Folder**
+## **2. How I Completed the Assignment**
 
-```bash
-mkdir linux-commands-docker
-cd linux-commands-docker
-```
+### **A. Created a Dockerfile**
 
----
+Since the requirement was to show basic Linux operations, I created this simple Dockerfile:
 
-## **Step 2 — Create a Dockerfile**
-
-I created a Dockerfile that runs a few basic Linux commands (`ls`, `pwd`, `whoami`) when the container starts.
-
-```Dockerfile
+```dockerfile
 FROM ubuntu:latest
 
-# Install basic utilities (optional)
-RUN apt-get update
-
-# When the container runs, execute some Linux commands
-CMD ["bash", "-c", "echo 'Listing files:' && ls && echo 'Current directory:' && pwd && echo 'Current user:' && whoami"]
+CMD ["bash","-c","ls -l && pwd && whoami"]
 ```
 
-Save the file as `Dockerfile`.
+This runs three basic Linux commands when the container starts:
 
----
+* `ls -l` → List files with details
+* `pwd` → Print the current working directory
+* `whoami` → Show the current user
 
-## **Step 3 — Build the Docker Image**
+### **B. Build the Docker Image**
 
 ```bash
-docker build -t linux-commands-image .
+docker build -t docker-assignment .
 ```
 
----
-
-## **Step 4 — Run the Container**
+### **C. Run the Container**
 
 ```bash
-docker run linux-commands-image
+docker run docker-assignment:latest
 ```
 
-This prints Linux command outputs like:
+The output printed:
 
-* List of files
-* Current working directory
-* User inside container
+* All files inside the container
+* Current directory (`/`)
+* User (`root`)
 
----
-
-## **Step 5 — Initialize a Git Repository**
+### **D. Initialize Git and Push to GitHub**
 
 ```bash
 git init
-```
-
----
-
-## **Step 6 — Add and Commit Files**
-
-```bash
 git add .
-git commit -m "Added Dockerfile for Linux command demonstration"
-```
-
----
-
-## **Step 7 — Push to GitHub**
-
-Create a new GitHub repository, then run:
-
-```bash
-git remote add origin https://github.com/<your-username>/linux-commands-docker.git
+git commit -m "Added Dockerfile with basic Linux commands"
 git branch -M main
+git remote add origin git@github.com:dhruvinjs/DockerLinuxAssignment.git
 git push -u origin main
 ```
 
 ---
 
-## 3. How This Helped Me Learn DevOps, Linux, Git, and Docker
+## **3. How This Assignment Helped Me Learn DevOps**
 
-### **DevOps**
-
-I learned how to automate tasks, use containers, and follow a structured workflow similar to real DevOps pipelines.
+This assignment helped me understand:
 
 ### **Linux**
 
-I practiced:
-
-* creating files
-* running Linux commands
-* understanding how Docker uses a Linux environment internally
-
-This strengthened my command-line confidence.
-
-### **Git**
-
-I learned to:
-
-* initialize a repo
-* stage and commit changes
-* push to GitHub
-* manage version history
-
-Version control is essential for maintaining clean and trackable code.
+I practiced basic Linux commands (`ls`, `pwd`, `whoami`) and understood how the container filesystem looks from inside.
 
 ### **Docker**
 
-I learned to:
+* Writing a Dockerfile
+* Building an image
+* Running a container
+* Understanding the role of `CMD`
+* How Ubuntu behaves inside Docker
 
-* write a Dockerfile
-* build images
-* run containers
-* understand how Linux commands work inside isolated containers
+### **Git**
 
-This improved my understanding of containerization and reproducible environments.
+I learned how to initialize a repository, add files, commit changes, and push code to GitHub.
+
+### **DevOps Mindset**
+
+By combining Git, Docker, and Linux together, I experienced how DevOps brings different technologies into one workflow.
+It helped me understand packaging, versioning, automation, and reproducibility—important for building real-world systems.
 
 ---
-
-## Conclusion
-
-This assignment helped me understand essential DevOps skills: Linux basics, containerization with Docker, version control using Git, and writing a Dockerfile that demonstrates real command-line execution. It gave me practical hands-on experience useful for real-world DevOps and backend engineering tasks.
