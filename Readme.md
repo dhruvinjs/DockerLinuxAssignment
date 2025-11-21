@@ -1,7 +1,3 @@
-Here is your updated **README.md** fully aligned with your Dockerfile:
-
----
-
 # **Docker Assignment**
 
 ## **1. Five DevOps Concepts**
